@@ -1,0 +1,109 @@
+<!-- Built by @frenkiofficial — https://github.com/frenkiofficial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testimonial Collector — Turn Happy Customers into Proof</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Testimonial Collector</h1>
+    <p class="tagline">Ask for reviews, approve the good ones, and turn them into website-ready proof — with the request message and embed code written for you.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><strong id="tc-avg">4.13 / 5</strong><span>average rating</span></div>
+    <div class="stat"><strong id="tc-total">8</strong><span>testimonials</span></div>
+    <div class="stat"><strong id="tc-published">6</strong><span>published</span></div>
+    <div class="stat"><strong id="tc-pending">2</strong><span>awaiting review</span></div>
+    <div class="stat dist"><strong>Rating breakdown</strong><div id="tc-dist"></div></div>
+  </section>
+
+  <section class="panel" aria-label="Testimonials">
+    <div class="panel-head">
+      <h2>All testimonials</h2>
+      <span id="tc-count" class="meta">8 testimonials</span>
+    </div>
+    <div class="filters">
+      <label>Min. rating
+        <select id="tc-filter-rating">
+          <option value="0">All ratings</option>
+          <option value="5">5 stars only</option>
+          <option value="4">4 stars &amp; up</option>
+          <option value="3">3 stars &amp; up</option>
+        </select>
+      </label>
+      <label>Status
+        <select id="tc-filter-status">
+          <option value="all">All</option>
+          <option value="published">Published</option>
+          <option value="pending">Pending</option>
+        </select>
+      </label>
+      <label class="grow">Search
+        <input id="tc-search" type="text" placeholder="Name, business, service or words…">
+      </label>
+    </div>
+    <div id="tc-list" class="list"></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-label="Add testimonial">
+      <h2>Add a testimonial</h2>
+      <label for="tc-name">Customer name</label>
+      <input id="tc-name" type="text" placeholder="e.g. Ana Torres">
+      <label for="tc-business">Business</label>
+      <input id="tc-business" type="text" placeholder="e.g. Bloom Studio">
+      <label for="tc-service">Service</label>
+      <select id="tc-service"></select>
+      <label for="tc-rating">Rating</label>
+      <select id="tc-rating">
+        <option value="5">★★★★★ — 5 stars</option>
+        <option value="4">★★★★☆ — 4 stars</option>
+        <option value="3">★★★☆☆ — 3 stars</option>
+        <option value="2">★★☆☆☆ — 2 stars</option>
+        <option value="1">★☆☆☆☆ — 1 star</option>
+      </select>
+      <label for="tc-quote">What they said</label>
+      <textarea id="tc-quote" rows="4" placeholder="Paste the customer's words…"></textarea>
+      <p id="tc-add-error" class="error" role="alert"></p>
+      <button id="tc-add" type="button" class="btn primary">Add as pending</button>
+      <p class="meta">New testimonials start as <strong>pending</strong> — publish them only after you approve the wording.</p>
+    </section>
+
+    <section class="panel" aria-label="Request a testimonial">
+      <h2>Ask for a testimonial</h2>
+      <label for="tc-req-name">Customer name</label>
+      <input id="tc-req-name" type="text" value="Maya Chen" placeholder="e.g. Maya Chen">
+      <label for="tc-req-business">Business</label>
+      <input id="tc-req-business" type="text" value="Luna Boutique" placeholder="e.g. Luna Boutique">
+      <label for="tc-req-service">Service delivered</label>
+      <select id="tc-req-service"></select>
+      <button id="tc-req-generate" type="button" class="btn primary">Write the request</button>
+      <label for="tc-req-output">Message to send</label>
+      <textarea id="tc-req-output" rows="9" readonly placeholder="Click “Write the request” to generate a friendly ask…"></textarea>
+      <button id="tc-req-copy" type="button" class="btn">Copy message</button>
+    </section>
+  </div>
+
+  <section class="panel" id="tc-embed-box" aria-label="Embed code">
+    <h2 id="tc-embed-title">Embed code — Maya Chen, Luna Boutique</h2>
+    <p class="muted">Paste this snippet anywhere on your website to show the testimonial.</p>
+    <pre id="tc-embed"></pre>
+    <button id="tc-embed-copy" type="button" class="btn">Copy embed code</button>
+  </section>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/frenkiofficial" target="_blank" rel="noopener">@frenkiofficial</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
